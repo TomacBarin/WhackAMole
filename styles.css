@@ -1,0 +1,122 @@
+:root {
+  /* Grayscale */
+  --able-gray-10: #141414;  
+  --able-gray-20: #2D2D2D;  
+  --able-gray-30: #3C3C3C;  
+  --able-gray-40: #484848;  
+  --able-gray-50: #646464;
+  --able-gray-75: #C0C0C0;
+  --able-gray-80: #CCCCCC;  
+
+  /* Text */
+  --able-text: #EEEEEE;     
+
+  /* Vibrant accents */
+  --able-hot-pink: #FF39D4;     
+  --able-fuchsia-tom: #FF2B6F;  
+  --able-peach: #FFA374;        
+  --able-coral: #FF94A6;        
+  --able-cyan: #19E9FF;         
+  --able-aqua: #5CFFE8;         
+  --able-orange: #F39420;       
+  --able-lemon: #FFF034;        
+  --able-pale-yellow: #F7F47C;  
+}
+
+* {
+    padding: 0;
+    margin: 0;
+}
+
+body {
+    font-family: Jost;
+    color: var(--able-gray-30);
+    background-color: var(--able-gray-80);
+}
+
+h1 {
+    text-align: center;
+    margin: 50px 0 15px 0;
+    font-family: "Press Start 2P";
+    font-size: 45px;
+    font-weight: 100;
+}
+
+.board {
+    display: flex;
+    flex-wrap: wrap;
+    width: min(90vw, 600px);
+    aspect-ratio: 1 / 1;
+    margin: 2rem auto;
+    
+    
+}
+
+.hole {
+    flex: 1 0 calc(100% / 3);
+    background: var(--able-gray-80);
+    border: none;
+    cursor: pointer;
+    position: relative;
+    outline: 1.5px solid var(--able-gray-30);
+    transition: background 0.2s;
+    
+}
+
+.hole:hover, .hole:focus {
+    background: var(--able-cyan);
+    /* outline: 2px solid var(--able-gray-30); */
+}
+
+.game-ui {
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    margin: 3rem auto 2rem;
+    max-width: 600px;
+    font-family: "VT323";
+    text-align: center;
+    font-size: 30px;
+    font-weight: 600;
+}
+
+#start-button {
+    font-family: "VT323";
+    font-size: 20px;
+    padding: 10px;
+    background: var(--able-gray-30);
+    color: var(--able-text);
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+    box-shadow: 0 10px 0 var(--able-gray-20);
+    transition: all 0.15s;
+    margin-top: 1rem;
+    border: 1px solid var(--able-gray-30);
+    margin-bottom: 25px;
+}
+
+#start-button:hover, #start-button:focus {
+    color: var(--able-gray-30);
+    background: var(--able-gray-80);
+    border: 1px solid var(--able-gray-30);
+}
+
+#start-button:active {
+    transform: translateY(6px);
+    box-shadow: 0 4px 0 var(--able-gray-20);
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+    white-space: nowrap;
+    border: 0;
+}
