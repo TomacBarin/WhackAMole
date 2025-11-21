@@ -1,4 +1,9 @@
+import { Mole } from "./mole.js";
+
 export class Game {
+
+    
+
     constructor() {
         this.root = document.querySelector("main");
         this.holes = [];
@@ -61,6 +66,20 @@ export class Game {
         this.timeElement = timePara.querySelector(".time-number");
         this.statusElement = status;
         this.startButton = startButton;
+        this.board = document.querySelector('.board');
+        this.mole = new Mole(this);
+
+        // Event delegation 
+        this.board.addEventListener('click', (e) => this.handleWhack(e));
+        this.board.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault(); 
+            this.handleWhack(e);
+        }
+        });
+
+        // Startknapp
+        this.startButton.addEventListener('click', () => this.startGame());
         
     }
 
@@ -86,7 +105,72 @@ export class Game {
         this.holes = Array.from(board.querySelectorAll(".hole"));
     }
 
+updateScore() {
+  this.scoreElement.textContent = this.score;
+}
 
+updateTime() {
+  this.timeElement.textContent = this.timeLeft;
+}
+
+handleWhack(e) {
+  if (!this.isPlaying) return;
+
+  const hole = e.target.closest('.hole');
+  if (!hole) return;
+
+  if (hole.classList.contains('mole')) {
+    this.score++;
+    this.updateScore();
+    hole.classList.remove('mole');
+    this.statusElement.textContent = "Träff!";
+  } else {
+    this.statusElement.textContent = "Miss!";
+  }
+}
+
+startGame() {
+  if (this.isPlaying) return;
+
+  this.isPlaying = true;
+  this.score = 0;
+  this.timeLeft = 30;
+
+  this.updateScore();
+  this.updateTime();
+
+  this.startButton.disabled = true;
+  this.startButton.textContent = "Spel pågår...";
+
+  this.statusElement.textContent = "Spelet har börjat!";
+
+  this.timerId = setInterval(() => {
+    this.timeLeft--;
+    this.updateTime();
+
+    if (this.timeLeft <= 0) {
+      this.gameOver();
+    }
+  }, 1000);
+
+  this.moleTimer = setInterval(() => {
+    this.mole.appear();
+  }, 850);
+}
+
+gameOver() {
+  this.isPlaying = false;
+
+  clearInterval(this.timerId);
+  clearInterval(this.moleTimer);
+
+  this.holes.forEach(hole => hole.classList.remove('mole'));
+
+  this.startButton.disabled = false;
+  this.startButton.textContent = "Spela igen";
+
+  this.statusElement.textContent = `Game Over! Du fick ${this.score} poäng.`;
+}
 
    
 }

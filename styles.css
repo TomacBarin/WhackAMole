@@ -120,3 +120,9 @@ h1 {
     white-space: nowrap;
     border: 0;
 }
+
+.hole.mole {
+  background: var(--able-hot-pink);
+  
+}
+
